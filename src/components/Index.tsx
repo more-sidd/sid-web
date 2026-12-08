@@ -1,7 +1,9 @@
-import { projects, education, publications, personalInfo } from '../data/portfolioData';
+import { education, publications, personalInfo } from '../data/portfolioData';
 import { allPosts, formatDate } from '../lib/posts';
 import { resume } from '../lib/resume';
 import { navigate } from '../lib/useHashRoute';
+import HomeCarousel from './HomeCarousel';
+import NowBuilding from './NowBuilding';
 
 const scrollTo = (id: string) =>
   document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
@@ -20,22 +22,14 @@ const scrollTo = (id: string) =>
  * data, so they cannot go stale.
  */
 export default function Index() {
-  const building = projects.find(p => p.status === 'in-progress');
   const latest   = [...allPosts].sort((a, b) => b.date.localeCompare(a.date))[0];
   const current  = education[0];   // newest first
 
   return (
     <section id="index" className="idx">
-      {/* Outside the max-width container on purpose: this one runs edge to
+      {/* Outside the max-width container on purpose: the stage runs edge to
           edge, which is what makes it read as a banner rather than a figure. */}
-      <figure className="idx-banner">
-        <img
-          src="/gallery/soldering.webp"
-          alt="Siddhi soldering a small circuit board at a workbench"
-          width={2000}
-          height={1125}
-        />
-      </figure>
+      <HomeCarousel />
 
       <div className="max-w-6xl mx-auto px-6" style={{ width: '100%' }}>
         <div className="idx-meta">
@@ -89,6 +83,8 @@ export default function Index() {
               </button>
             </div>
 
+            {/* One block so the card can take the stat row's width. */}
+            <div className="idx-facts">
             <dl className="stat-row">
               <div className="stat-tile">
                 <dt>Publications</dt>
@@ -99,23 +95,6 @@ export default function Index() {
                 <dd>{current?.graduationDate}</dd>
               </div>
             </dl>
-          </div>
-
-          {/* ── Right: the two live panels ── */}
-          <aside className="idx-side">
-            {building && (
-              <div className="info-card">
-                <p className="info-card-label">
-                  <span className="live-dot" aria-hidden="true" />
-                  Currently building
-                </p>
-                <p className="info-card-title">{building.shortTitle ?? building.title}</p>
-                <p className="info-card-desc">{building.description}</p>
-                <button className="info-card-link" onClick={() => navigate('/portfolio')}>
-                  See the work <span aria-hidden="true">→</span>
-                </button>
-              </div>
-            )}
 
             {latest && (
               <div className="info-card">
@@ -131,9 +110,16 @@ export default function Index() {
                 </button>
               </div>
             )}
+            </div>
 
             {/* Square, which is the photo's own ratio, so the headshot is
                 uncropped. */}
+          </div>
+
+          {/* ── Right: the two live panels ── */}
+          <aside className="idx-side">
+            <NowBuilding />
+
             <figure className="idx-headshot">
               <img
                 src={personalInfo.photo}

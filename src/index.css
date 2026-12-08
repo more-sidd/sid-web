@@ -362,45 +362,6 @@ body {
   padding: 4.2rem 0 4rem;
 }
 
-/* Full-bleed: this sits outside the max-width container, so it spans the
-   window. Capped against viewport height so it stays a banner on a wide
-   monitor instead of swallowing the first screen. */
-.idx-banner {
-  width: 100%;
-  /* The band still spans the window, but only as a paper backdrop: the photo
-     itself is a centred block roughly 45% of the width, with page colour
-     either side. Narrowing the image is also what rescues the crop — at full
-     bleed a 3.7:1 frame kept only 41% of the photo and the breadboard fell
-     off the bottom; at this width it keeps most of the height. */
-  aspect-ratio: 21 / 9;
-  max-height: 40vh;
-  overflow: hidden;
-  background: var(--bg);
-  line-height: 0;
-  margin-bottom: 2.4rem;
-  border-bottom: 1px solid var(--rule);
-  display: flex;
-  justify-content: center;
-}
-.idx-banner img {
-  height: 100%;
-  width: min(46%, 820px);
-  flex-shrink: 0;
-  object-fit: cover;
-  /* This photo is 16:9, slightly wider than the ~1.68:1 block, so the crop
-     is horizontal and only takes 5% off the sides. The full height is kept,
-     which is why the whole frame survives here where a full-bleed banner
-     was cutting it badly. */
-  object-position: 50% 50%;
-  display: block;
-}
-
-@media (max-width: 760px) {
-  .idx-banner { aspect-ratio: 16 / 9; max-height: 32vh; margin-bottom: 1.8rem; }
-  /* On a phone the side margins would leave the photo too small to read. */
-  .idx-banner img { width: 100%; }
-}
-
 /* Native 2:3, so nothing is cropped. */
 .idx-grid {
   display: grid;
@@ -606,6 +567,18 @@ body {
   letter-spacing: 0.01em;
   color: var(--muted);
 }
+/* The stat row is sized to its content so its rule ends flush with the last
+   value. To put the card on exactly that width, the wrapper takes the stats'
+   width and the card is kept out of that calculation: `width: 0` means its
+   long headline contributes nothing to the wrapper's fit-content, then
+   `min-width: 100%` stretches it back to whatever the stats measured. */
+.idx-facts { width: fit-content; max-width: 100%; }
+.idx-facts .info-card {
+  width: 0;
+  min-width: 100%;
+  margin-top: 1.1rem;
+}
+
 .stat-tile dd {
   font-family: var(--display);
   font-weight: 700;
@@ -1696,3 +1669,287 @@ code {
 .pf-ov-title { gap: 0.5rem; }
 .pf-ov-title .pf-swatch { margin-right: 0.1rem; }
 .pf-ov-title:hover { color: var(--tone); border-bottom-color: var(--tone); }
+
+/* ── HOME CAROUSEL ────────────────────────────────────────────────────────
+   Replaces the static banner. Same geometry on purpose: full bleed, the
+   photo's own 16:9, capped at 80vh, and letterboxed onto paper rather than
+   cropped — which is also what lets one frame hold a tall phone photo, a
+   wide screenshot and a video without any of them being re-cut.
+   ────────────────────────────────────────────────────────────────────── */
+
+.hc { width: 100%; margin-bottom: 3rem; }
+
+/* The band spans the window as a paper backdrop; the media itself is a
+   centred block about 46% of it. That is the proportion the static banner
+   had arrived at, and it is kept: full bleed forced a 3.7:1 crop that cut
+   the subject, while this width keeps the whole frame. */
+.hc-stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 21 / 9;
+  max-height: 40vh;
+  overflow: hidden;
+  background: var(--bg);
+  border-bottom: 1px solid var(--rule);
+  display: flex;
+  justify-content: center;
+}
+
+.hc-frame {
+  position: relative;
+  width: min(46%, 820px);
+  height: 100%;
+  flex-shrink: 0;
+}
+
+.hc-slide {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: none;
+  background: none;
+  cursor: zoom-in;
+  opacity: 0;
+  transition: opacity 0.5s ease;
+  pointer-events: none;
+  line-height: 0;
+}
+.hc-slide-on { opacity: 1; pointer-events: auto; }
+.hc-slide:focus-visible { outline: 2px solid var(--accent); outline-offset: -4px; }
+
+.hc-slide img,
+.hc-slide video {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.hc-badge {
+  position: absolute;
+  top: 0.8rem;
+  left: 0.8rem;
+  font-family: var(--mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.06em;
+  background: var(--ink);
+  color: var(--accent-on);
+  padding: 0.18rem 0.45rem;
+  pointer-events: none;
+}
+
+.hc-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--paper);
+  border: 1px solid var(--ink);
+  color: var(--ink);
+  font-size: 1.05rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+  z-index: 2;
+}
+.hc-arrow:hover { background: var(--ink); color: var(--accent-on); }
+.hc-arrow-l { left: max(1rem, calc(27% - 3.6rem)); }
+.hc-arrow-r { right: max(1rem, calc(27% - 3.6rem)); }
+
+/* ── Caption and controls, aligned to the content column ── */
+
+.hc-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  padding: 0.8rem 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+.hc-caption {
+  font-size: 0.86rem;
+  line-height: 1.5;
+  color: var(--muted);
+  min-width: 0;
+}
+
+.hc-controls { display: flex; align-items: center; gap: 0.9rem; flex-shrink: 0; }
+
+.hc-dots { display: flex; gap: 0.35rem; }
+.hc-dot {
+  width: 7px;
+  height: 7px;
+  padding: 0;
+  border: 1px solid var(--border-2);
+  background: none;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s;
+}
+.hc-dot:hover { border-color: var(--ink); }
+.hc-dot-on { background: var(--ink); border-color: var(--ink); }
+
+.hc-count {
+  font-family: var(--mono);
+  font-size: 0.66rem;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+@media (max-width: 760px) {
+  .hc { margin-bottom: 2rem; }
+  /* On a phone the side margins would leave the media too small to read. */
+  .hc-stage { aspect-ratio: 16 / 9; max-height: 32vh; }
+  .hc-frame { width: 100%; }
+  .hc-arrow { width: 34px; height: 34px; }
+  .hc-arrow-l { left: 0.5rem; }
+  .hc-arrow-r { right: 0.5rem; }
+}
+
+/* The crossfade is the only motion here; without it the carousel still
+   works, it just cuts between slides. */
+@media (prefers-reduced-motion: reduce) {
+  .hc-slide { transition: none; }
+}
+
+/* ── NOW BUILDING: the sticky note ────────────────────────────────────────
+   A transparent PNG with content laid over its yellow panel. The four
+   offsets below are measured from the artwork (panel at 2.5% / 22.4%,
+   94.2% x 73.4%), so they are the only thing tying the layout to the
+   picture: new artwork means re-measuring these and nothing else.
+   ────────────────────────────────────────────────────────────────────── */
+
+.sticky {
+  position: relative;
+  display: block;
+  /* Full rail width and square to the grid, so its edges line up with the
+     headshot below it. The tilt read as a misalignment next to a straight
+     photo; the drop shadow alone carries the stuck-on feel. */
+  width: 100%;
+  transform: rotate(0deg);
+  /* drop-shadow, not box-shadow: the PNG has transparent corners, and a box
+     shadow would trace the rectangle instead of the window. */
+  filter: drop-shadow(0 6px 14px rgba(14, 14, 14, 0.16));
+  text-decoration: none;
+  transition: transform 0.2s ease, filter 0.2s ease;
+}
+
+.sticky:hover {
+  transform: translateY(-3px);
+  filter: drop-shadow(0 10px 20px rgba(14, 14, 14, 0.22));
+}
+.sticky-content:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+.sticky-frame { width: 100%; height: auto; display: block; }
+
+/* ── Window chrome ────────────────────────────────────────────────────────
+   The "Sticky Note" caption was painted into the PNG; it has been erased
+   from the artwork so this text can take its place and stay editable.
+   Positions come from measuring the image: bar 1.9% down and 8.8% tall,
+   label from 11.9%, buttons at 67.7% / 78.2% / 87.4%.
+   ────────────────────────────────────────────────────────────────────── */
+
+.sticky-winlabel {
+  position: absolute;
+  left: 11.9%;
+  top: 1.9%;
+  height: 8.8%;
+  display: flex;
+  align-items: center;
+  /* Same face as the "Roma Arm" title inside the note. */
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: clamp(0.62rem, 1.1vw, 0.8rem);
+  line-height: 1;
+  letter-spacing: -0.015em;
+  /* The bar is a fixed lilac in the artwork, in both themes, so this cannot
+     use --text: it would turn near-white in dark mode. 8.9:1 on that lilac. */
+  color: #2C2545;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+/* Transparent hit areas over the painted buttons: the artwork already draws
+   them, so these only need to be the right size and in the right place. */
+.sticky-btn {
+  position: absolute;
+  top: 1.9%;
+  height: 8.8%;
+  padding: 0;
+  border: none;
+  background: none;
+  cursor: pointer;
+  border-radius: 3px;
+}
+.sticky-btn:hover { background: rgba(255, 255, 255, 0.28); }
+.sticky-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+
+.sticky-btn-min   { left: 67.7%; width: 8.4%; }
+.sticky-btn-close { left: 87.4%; width: 9.1%; }
+
+.sticky-win { position: relative; width: 100%; }
+
+/* Minimized: show the title bar and nothing else.
+   The outer box is clipped to the bar's slice of the artwork (570 x 72 of
+   570 x 593) while .sticky-win keeps its full height underneath. An earlier
+   version collapsed the box with a negative margin instead, which changed
+   the height the label and buttons measure their percentages against and
+   threw them out of the bar. */
+.sticky.is-min { aspect-ratio: 570 / 72; overflow: hidden; }
+
+.sticky-content {
+  position: absolute;
+  left: 2.5%;
+  top: 22.4%;
+  width: 94.2%;
+  height: 73.4%;
+  padding: 7% 7% 8%;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.sticky-thumb {
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  /* A hairline in the note's own ink keeps the photo from floating on the
+     yellow. */
+  border: 1px solid rgba(14, 14, 14, 0.18);
+  line-height: 0;
+}
+.sticky-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+/* The note is a fixed yellow image in both themes, so this text cannot use
+   --text: in dark mode that flips to near-white and vanishes. Pinned to the
+   page ink, which is 17.8:1 on this yellow. */
+.sticky-title {
+  font-family: var(--display);
+  font-size: 0.82rem;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+  color: #0E0E0E;
+  flex-shrink: 0;
+}
+
+.sticky-caption {
+  font-family: var(--mono);
+  font-size: 0.58rem;
+  line-height: 1.35;
+  /* 7.9:1 on the note yellow. */
+  color: #4A4A42;
+  flex-shrink: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sticky { transition: none; }
+  .sticky:hover { transform: none; }
+}

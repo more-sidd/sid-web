@@ -1,4 +1,4 @@
-import { Project, Publication, Experience, Education, Skill, GalleryItem } from '../types';
+import { Project, Publication, Experience, Education, Skill, GalleryItem, Highlight } from '../types';
 
 export const personalInfo = {
   name: "Siddhi More",
@@ -11,7 +11,7 @@ export const personalInfo = {
   github: "https://github.com/more-sidd",
   // Point this at whichever file is in public/. A .pdf opens in the browser;
   // anything else (.docx) downloads instead — see src/lib/resume.ts.
-  resumeUrl: "/SiddhiResume.docx",
+  resumeUrl: "/Siddhi-More-Mechanical-Design-Resume.docx",
 };
 export const education: Education[] = [
   {
@@ -107,6 +107,7 @@ export const projects: Project[] = [
       "Implemented a dead reckoning baseline that rotates DVL velocity by IMU heading to measure and visualize unbounded position drift against ground truth.",
       "Developed an Extended Kalman Filter (EKF) with analytic Jacobians to fuse DVL, IMU heading, depth, and nonlinear acoustic beacon ranges, validating the math on clean data before introducing sensor noise.",
     ],
+    images: ["/gallery/ekf_pred_sigmas.png"],
   },
   {
     id: "proj1",
@@ -312,6 +313,63 @@ export const publications: Publication[] = [
    Set `video: true` for .mp4 files. Move an item between buckets by changing
    its `category`.
    ─────────────────────────────────────────────────────────────────────────── */
+/* ── NOW BUILDING ──────────────────────────────────────────────────────────
+   The sticky note beside the intro. `href` takes anything: an external link,
+   a PDF dropped in public/, or an in-app route such as "#/portfolio".
+   Leave href empty and the note still shows, just not clickable; leave title
+   empty and the note disappears entirely.
+   ─────────────────────────────────────────────────────────────────────── */
+export const nowBuilding = {
+  title: "Roma Arm",
+  caption: "spinoff on so101 arm by stratch",
+  image: "/gallery/roma-arm.jpg",
+  href: "https://github.com/more-sidd/Roma",
+};
+
+/* ── HOME CAROUSEL ─────────────────────────────────────────────────────────
+   Recent work, newest first, shown as the banner at the top of the page.
+   Any aspect ratio works: the frame letterboxes onto paper rather than
+   cropping, so photos, screenshots and video all sit in the same box.
+
+   To add one, put the file in public/gallery/ and add a line:
+     { id: "x", src: "/gallery/x.jpg", caption: "What this is" },
+   A video needs `video: true`, and optionally `poster` for its still.
+   ─────────────────────────────────────────────────────────────────────── */
+export const highlights: Highlight[] = [
+  {
+    id: "rebot-teleop",
+    src: "/gallery/rebot-teleop-makerspace.mp4",
+    caption: "Teaching local makerspace visitors and tutorial",
+    video: true,
+  },
+  {
+    id: "revolute",
+    src: "/gallery/revolute.jpg",
+    caption: "Revolute, Boston's first physical AI hackathon, which I co-organized",
+  },
+  {
+    id: "soldering",
+    src: "/gallery/soldering.webp",
+    caption: "Soldering a sensor board at the Metal Forge",
+  },
+  {
+    id: "pupper-build",
+    src: "/gallery/Pupper4.jpg",
+    caption: "Wiring the Stanford Pupper V3 quadruped",
+  },
+  {
+    id: "pupper-steps",
+    src: "/gallery/pupper-helloworld.mp4",
+    caption: "Pupper V3 taking its first steps",
+    video: true,
+  },
+  {
+    id: "ankle",
+    src: "/gallery/pros-v2-hand.jpg",
+    caption: "The powered ankle prosthesis linkage, assembled",
+  },
+];
+
 export const galleryItems: GalleryItem[] = [
   { src: "/gallery/Pupper1.jpg",              caption: "Pupper v3 quadruped",                          category: "robotics" },
   { src: "/gallery/Pupper2.jpg",              caption: "Pupper v3 quadruped",                          category: "robotics" },
@@ -323,6 +381,7 @@ export const galleryItems: GalleryItem[] = [
   { src: "/gallery/moteus-debug.mp4",         caption: "Debugging a Moteus controller",                category: "robotics", video: true },
   { src: "/gallery/rebotfailing.mp4",         caption: "reBOT arm not cooperating",                    category: "robotics", video: true },
   { src: "/gallery/pros-cad.jpg",             caption: "Powered ankle prosthesis — CAD",               category: "robotics" },
+  { src: "/gallery/rebot-teleop-makerspace.mp4", caption: "Teaching local makerspace visitors and tutorial", category: "robotics", video: true },
   { src: "/gallery/pros-v2-hand.jpg",         caption: "Powered ankle prosthesis — linkage",           category: "robotics" },
   { src: "/gallery/pros-v2-bench.jpg",        caption: "Powered ankle prosthesis — bench testing",     category: "robotics" },
   { src: "/gallery/fsr-data.jpg",             caption: "FSR heel-strike data",                         category: "robotics" },

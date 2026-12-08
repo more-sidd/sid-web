@@ -82,6 +82,21 @@ export interface Comment {
   is_hidden: boolean;
 }
 
+/** One slide in the home-page carousel. */
+export interface Highlight {
+  id: string;
+  /** Path under /public. Any aspect ratio: the frame letterboxes, never crops. */
+  src: string;
+  caption: string;
+  /** true for .mp4 — renders a <video> with a preview frame. */
+  video?: boolean;
+  /** Optional still for a video preview; without one the browser paints
+   *  the frame at 0.1s. */
+  poster?: string;
+  /** Only matters if a frame ever crops; `contain` means it usually will not. */
+  objectPosition?: string;
+}
+
 export interface GalleryItem {
   src: string;
   caption: string;
