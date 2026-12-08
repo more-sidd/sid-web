@@ -5,6 +5,7 @@ excerpt: A day at Fab Hub, Kendall Sq where a group of motivated creators and en
 tags: [Robotics, Sensors]
 cover:
 coverAlt: 
+draft: true
 ---
 
 **July 16, 2026 · Embedded · Sensors**
