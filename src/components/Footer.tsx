@@ -15,7 +15,7 @@ export default function Footer() {
     { label: 'GitHub',   value: 'more-sidd',        href: personalInfo.github },
     { label: 'LinkedIn', value: 'more-siddhi',      href: personalInfo.linkedin },
     {
-      label: 'Resume',
+      label: resume.name,
       value: resume.opensInBrowser ? 'View PDF' : 'Download',
       href: resume.url,
       download: !resume.opensInBrowser,

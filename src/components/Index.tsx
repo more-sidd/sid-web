@@ -76,7 +76,7 @@ export default function Index() {
                 Portfolio <span aria-hidden="true">↗</span>
               </button>
               <a {...resume.linkProps} className="btn-ghost">
-                Resume <span aria-hidden="true">{resume.glyph}</span>
+                {resume.name} <span aria-hidden="true">{resume.glyph}</span>
               </a>
               <button className="btn-ghost" onClick={() => scrollTo('contact')}>
                 Socials <span aria-hidden="true">↓</span>

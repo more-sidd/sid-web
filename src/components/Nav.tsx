@@ -153,7 +153,7 @@ export default function Nav() {
           <ThemeToggle dark={dark} onToggle={() => setDark(d => !d)} />
 
           <a {...resume.linkProps} className="btn-primary">
-            Resume <span aria-hidden="true">{resume.glyph}</span>
+            {resume.name} <span aria-hidden="true">{resume.glyph}</span>
           </a>
         </div>
 
@@ -198,7 +198,7 @@ export default function Nav() {
             </button>
           ))}
           <a {...resume.linkProps} className="mobile-link" onClick={() => setOpen(false)}>
-            Resume {resume.glyph}
+            {resume.name} {resume.glyph}
           </a>
         </div>
       )}

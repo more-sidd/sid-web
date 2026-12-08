@@ -11,12 +11,17 @@ import { personalInfo } from '../data/portfolioData';
 const url = personalInfo.resumeUrl;
 const opensInBrowser = /\.pdf(\?|#|$)/i.test(url);
 
+/** The word shown on every button. One constant so the three call sites
+ *  cannot drift apart. */
+const NAME = 'CV';
+
 export const resume = {
   url,
+  name: NAME,
   opensInBrowser,
   /** ↗ means it opens; ↓ means it downloads. */
   glyph: opensInBrowser ? '↗' : '↓',
-  label: opensInBrowser ? 'Resume ↗' : 'Resume ↓',
+  label: opensInBrowser ? `${NAME} ↗` : `${NAME} ↓`,
   /** Spread onto an <a>. */
   linkProps: opensInBrowser
     ? { href: url, target: '_blank', rel: 'noreferrer' }

@@ -11,7 +11,7 @@ export const personalInfo = {
   github: "https://github.com/more-sidd",
   // Point this at whichever file is in public/. A .pdf opens in the browser;
   // anything else (.docx) downloads instead — see src/lib/resume.ts.
-  resumeUrl: "/Siddhi-More-Mechanical-Design-Resume.docx",
+  resumeUrl: "/Siddhi-More-CV.pdf",
 };
 export const education: Education[] = [
   {
